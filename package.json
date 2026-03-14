@@ -12,6 +12,16 @@
   },
   "author": "DNDHUBS LIMITED <jetroolowole@gmail.com> (https://dndhubs.com)",
   "license": "MIT",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "PUBLIC_API.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "FUNDING.md"
+  ],
   "type": "module",
   "types": "dist/index.d.ts",
   "exports": {
@@ -19,11 +29,6 @@
       "types": "./dist/index.d.ts"
     }
   },
-  "files": [
-    "dist",
-    "LICENSE",
-    "README.md"
-  ],
   "sideEffects": false,
   "scripts": {
     "clean": "rimraf dist",
