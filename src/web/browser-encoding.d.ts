@@ -1,0 +1,1 @@
+export type BrowserEncodingTaxonomy = 'utf8' | 'utf-8' | 'ascii' | 'base64' | 'latin1' | 'hex';

@@ -1,0 +1,90 @@
+{
+  "name": "@dndhub/taxonomy",
+  "version": "0.0.0-alpha",
+  "description": "DNDHUBS TypeScript taxonomy type definitions for DOM APIs and web development",
+  "homepage": "https://dndhubs.com/docs/taxonomy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dndhub/taxonomy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dndhub/taxonomy/issues"
+  },
+  "author": "DNDHUBS LIMITED <jetroolowole@gmail.com> (https://dndhubs.com)",
+  "license": "MIT",
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "clean": "rimraf dist",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "yarn clean && yarn typecheck && node ../../scripts/copy-dts.mjs .",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.56.1",
+    "@typescript-eslint/parser": "^8.56.1",
+    "eslint": "^10.0.2",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.9.3"
+  },
+  "nx": {
+    "tags": [
+      "layer:L0",
+      "kind:lib",
+      "lang:dts",
+      "dist:public",
+      "license:mit"
+    ],
+    "targets": {
+      "build": {
+        "executor": "nx:run-commands",
+        "outputs": [
+          "{projectRoot}/dist"
+        ],
+        "options": {
+          "cwd": "{projectRoot}",
+          "command": "yarn build"
+        }
+      },
+      "typecheck": {
+        "executor": "nx:run-commands",
+        "options": {
+          "cwd": "{projectRoot}",
+          "command": "yarn typecheck"
+        }
+      },
+      "lint": {
+        "executor": "nx:run-commands",
+        "options": {
+          "cwd": "{projectRoot}",
+          "command": "yarn lint"
+        }
+      },
+      "validate": {
+        "executor": "nx:run-commands",
+        "options": {
+          "cwd": "{projectRoot}",
+          "command": "yarn validate"
+        }
+      }
+    }
+  },
+  "engines": {
+    "node": ">=23.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

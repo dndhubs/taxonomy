@@ -1,0 +1,8 @@
+{
+  "extends": "@dndhub/config/tsconfig/node.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["src/**/*.d.ts"],
+  "exclude": ["dev", "ref", "node_modules", "dist", "scripts"]
+}

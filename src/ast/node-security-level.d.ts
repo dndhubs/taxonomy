@@ -1,0 +1,1 @@
+export type NodeSecurityLevelTaxonomy = 'public' | 'internal' | 'confidential' | 'restricted';
